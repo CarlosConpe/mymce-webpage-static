@@ -1,0 +1,35 @@
+name: Lighthouse CI
+
+# Después de cada push a master compila el sitio y corre Lighthouse sobre unas páginas
+# representativas de dist. Las aserciones son solo avisos: el flujo nunca bloquea una publicación.
+# Gratis: no usa secretos ni servicios de pago; el reporte queda como artefacto del flujo.
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: lighthouse
+  cancel-in-progress: true
+
+jobs:
+  lighthouse:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - name: Lighthouse CI
+        uses: treosh/lighthouse-ci-action@v12
+        with:
+          configPath: ./lighthouserc.json
+          uploadArtifacts: true
+          temporaryPublicStorage: false
