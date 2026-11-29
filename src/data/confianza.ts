@@ -5,11 +5,11 @@
 import { WA, TEL } from './sitio';
 
 // Franja: solo datos confirmados por el dueño. Sin visita gratis ni formas de pago.
-const FAMILIA = ['Cotización gratis', 'Medimos en tu casa sin costo', 'Normalmente 3 semanas hábiles', 'Garantía de 1 año'];
+const FAMILIA = ['Cotización gratis', 'Medimos en tu casa sin costo', 'Normalmente 3 semanas hábiles', '<a href="/corporate/garantia/">Garantía de 1 año (no cubre mal uso)</a>'];
 // Para constructoras y arquitectos no aplica medir en casa, y la fecha de entrega va en la cotización.
-const EMPRESA = ['Cotización gratis', 'Garantía de 1 año'];
+const EMPRESA = ['Cotización gratis', '<a href="/corporate/garantia/">Garantía de 1 año (no cubre mal uso)</a>'];
 // Piezas para otros talleres: la garantía depende del trabajo (normalmente unos 3 meses) y se confirma en la cotización.
-const TALLER = ['Cotización gratis', 'Garantía según el trabajo'];
+const TALLER = ['Cotización gratis', '<a href="/corporate/garantia/">Garantía según el trabajo (no cubre mal uso)</a>'];
 
 const FRANJA: Record<string, string[]> = {
   '/servicios/': FAMILIA,

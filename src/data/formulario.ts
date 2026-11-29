@@ -46,7 +46,7 @@ const TEXTOS = {
     nota: 'Es gratis y sin compromiso. Te respondemos desde unas horas hasta una semana, según el tamaño del proyecto, de lunes a viernes de 9:00 a 18:00.',
     alt: '¿Prefieres WhatsApp?', altLink: 'Mándanos fotos y medidas aproximadas',
     confianza: {
-      familia: ['Cotización gratis y sin compromiso', 'Garantía de 12 meses', 'Lo fabricamos en nuestra planta de San Luis Potosí y lo instalamos nosotros'],
+      familia: ['Cotización gratis y sin compromiso', '<a href="/corporate/garantia/">Garantía de 1 año (no cubre mal uso)</a>', 'Lo fabricamos en nuestra planta de San Luis Potosí y lo instalamos nosotros'],
       empresa: ['Pieza muestra antes de producir', 'Cotización desglosada', 'Fecha de entrega en la cotización'],
     },
     sigue: 'Después: te contactamos, medimos, fabricamos en unas 3 semanas hábiles e instalamos. En proyectos grandes la fecha va en la cotización.',
@@ -65,7 +65,7 @@ const TEXTOS = {
     nota: 'Free and with no obligation. We reply within a few hours to a week, depending on the project size, Monday to Friday, 9:00 to 18:00 (Mexico time).',
     alt: 'Prefer WhatsApp?', altLink: 'Send us photos and rough measurements',
     confianza: {
-      familia: ['Free quote, no obligation', '12-month warranty', 'Made in our own plant in San Luis Potosí'],
+      familia: ['Free quote, no obligation', '<a href="/corporate/garantia/" hreflang="es">1-year warranty (misuse not covered)</a>', 'Made in our own plant in San Luis Potosí'],
       empresa: ['Sample piece before production', 'Itemized quote', 'Delivery date stated in the quote'],
     },
     sigue: 'Usual lead time is about 3 business weeks. For large projects, the date is set in the quote.',
