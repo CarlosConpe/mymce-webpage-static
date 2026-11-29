@@ -5,9 +5,11 @@
 import { WA, TEL } from './sitio';
 
 // Franja: solo datos confirmados por el dueño. Sin visita gratis ni formas de pago.
-const FAMILIA = ['Cotización gratis', 'Medimos en tu casa', 'Normalmente 3 semanas hábiles', 'Garantía de 1 año'];
-// Para talleres y empresas no aplica medir en casa, y la fecha de entrega va en la cotización.
+const FAMILIA = ['Cotización gratis', 'Medimos en tu casa sin costo', 'Normalmente 3 semanas hábiles', 'Garantía de 1 año'];
+// Para constructoras y arquitectos no aplica medir en casa, y la fecha de entrega va en la cotización.
 const EMPRESA = ['Cotización gratis', 'Garantía de 1 año'];
+// Piezas para otros talleres: la garantía depende del trabajo (normalmente unos 3 meses) y se confirma en la cotización.
+const TALLER = ['Cotización gratis', 'Garantía según el trabajo'];
 
 const FRANJA: Record<string, string[]> = {
   '/servicios/': FAMILIA,
@@ -30,9 +32,9 @@ const FRANJA: Record<string, string[]> = {
   '/servicios/cocinas-y-closets-valle-real/': FAMILIA,
   '/soluciones/carpinteria-para-particulares/': FAMILIA,
   '/portafolio/': FAMILIA,
-  '/servicios/maquila-de-partes/': EMPRESA,
-  '/servicios/puertas-frentes-de-cajon-en-mdf-forrados-con-foil-pvc/': EMPRESA,
-  '/soluciones/carpinteria-para-cocinistas/': EMPRESA,
+  '/servicios/maquila-de-partes/': TALLER,
+  '/servicios/puertas-frentes-de-cajon-en-mdf-forrados-con-foil-pvc/': TALLER,
+  '/soluciones/carpinteria-para-cocinistas/': TALLER,
   '/soluciones/carpinteria-para-arquitectos/': EMPRESA,
   '/soluciones/carpinteria-para-constructoras/': EMPRESA,
 };
