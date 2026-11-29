@@ -12,6 +12,7 @@ import { conVariantes, conPosterDiferido, conPortadaImg } from '../data/imagenes
 import { conFormulario, tieneFormulario } from '../data/formulario';
 import { conIconos } from '../data/iconos';
 import { conPorQue } from '../data/porque';
+import { conConfianza } from '../data/confianza';
 
 const contenido = import.meta.glob('../contenido/**/index.html', { query: '?raw', import: 'default', eager: true }) as Record<string, string>;
 const NOMBRES: Record<string, string> = { corporate: 'Nosotros', servicios: 'Servicios', soluciones: 'Carpintería', portafolio: 'Portafolio', blog: 'Blog' };
@@ -134,5 +135,5 @@ if (p.ruta === '/portafolio/') {
 }
 ---
 <Base cotizar={tieneFormulario(html)} title={p.title} desc={p.desc} ruta={p.ruta} img={p.img || undefined} lang={p.lang === 'en' ? 'en' : 'es-MX'} alternos={p.alternos} wa={p.wa} waEtiqueta={p.waEtiqueta} migasLd={migas} ld={ld} carrusel={p.carrusel} videoFix={p.videoFix} clasica={p.clasica} preload={preload} preloadMovil={preloadMovil} videos={videosDePagina(html, p.ruta)}>
-    <Fragment set:html={conIconos(conPosterDiferido(conVariantes(conPortadaImg(conFormulario(conPorQue(cuerpo, p.ruta), p.ruta, p.lang === 'en'), h1 ?? p.title.split('|')[0].trim()))))} />
+    <Fragment set:html={conIconos(conPosterDiferido(conVariantes(conPortadaImg(conFormulario(conConfianza(conPorQue(cuerpo, p.ruta), p.ruta, p.wa), p.ruta, p.lang === 'en'), h1 ?? p.title.split('|')[0].trim()))))} />
 </Base>

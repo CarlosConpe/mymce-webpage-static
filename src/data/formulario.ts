@@ -25,6 +25,17 @@ const PAGINAS: Record<string, [Juego, string?]> = {
   '/servicios/pvc-foil-covered-cabinet-doors-drawer-fronts/': ['en', 'Foil PVC doors and drawer fronts'],
 };
 
+// Mensaje ya escrito del enlace "¿Prefieres WhatsApp?" de cada juego de opciones.
+const MENSAJE_ALT: Record<Juego, string> = {
+  familia: 'Hola, les mando fotos y medidas de mi espacio para cotizar.',
+  empresa: 'Hola, les mando mi lista de piezas o mis planos para cotizar.',
+  en: 'Hi MYMCE, here are photos and measurements of my project for a quote.',
+};
+// En corte de piezas no se mide ni se instala: la línea "Después" cuenta lo que sí pasa.
+const SIGUE: Record<string, string> = {
+  '/servicios/maquila-de-partes/': 'Después: revisamos tu lista de piezas, te mandamos la cotización y acordamos la entrega.',
+};
+
 const TEXTOS = {
   es: {
     pregunta: '¿Qué quieres cotizar?',
@@ -84,8 +95,8 @@ function formulario(ruta: string, ingles: boolean) {
     + `<ul class="form-confianza">${t.confianza[empresa ? 'empresa' : 'familia'].map((c) => `<li>${c}</li>`).join('')}</ul>`
     + `<div class="form-enviar"><button class="btn btn-lg" type="submit">${t.boton}</button><img alt="" aria-hidden="true" class="cf-loader" height="200" loading="lazy" src="/assets/img/loader.svg" width="200"></div>`
     + `<p class="nota-formulario">${t.nota}</p>`
-    + `<p class="nota-formulario form-sigue">${t.sigue}</p>`
-    + `<p class="form-alt">${t.alt} <a href="${WA.href}" target="_blank" rel="noopener" data-whatsapp="formulario">${t.altLink}</a></p>`
+    + `<p class="nota-formulario form-sigue">${SIGUE[ruta] ?? t.sigue}</p>`
+    + `<p class="form-alt">${t.alt} <a href="${WA.href}?text=${encodeURIComponent(MENSAJE_ALT[juego])}" target="_blank" rel="noopener" data-whatsapp="formulario">${t.altLink}</a></p>`
     + `<div class="error-box" role="alert"><div class="alert alert-warning">${t.error}</div></div>`
     + `</form>`
     + `<div class="form-gracias" hidden tabindex="-1"><h3>${t.gracias}</h3><ol>${t.pasos.map((p) => `<li>${p}</li>`).join('')}</ol><p>${t.tiempo}</p>`
