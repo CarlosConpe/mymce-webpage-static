@@ -807,3 +807,10 @@ footer p.pie-titulo.text-color { color: #2f4a5a; opacity: 1; }
 .bloque-texto:not(.pregunta-fracc) + .pregunta-fracc { margin-top: 18px; }
 /* Botón dentro de la caja con ícono al lado: el ícono de WhatsApp salía del mismo color que el botón. */
 .advs-box-side-icon .caption-box .btn:not(.btn-border) i { color: #fff !important; }
+
+/* Ancho de lectura: en computadora el texto del blog y de las páginas de texto largo (garantía, guías de servicio con
+   .texto-libre, política de privacidad) ocupaba todo el contenedor, unos 170 caracteres por renglón. Los párrafos, listas
+   y subtítulos se quedan en unos 72-75 caracteres (68ch con esta letra), alineados a la izquierda como el resto. Fotos, carruseles, tarjetas,
+   tablas y botones no están en estos selectores y siguen a todo el ancho. */
+.texto-libre > :is(p, ul, ol, h2, h3, h4, blockquote),
+.container.content > :is(p, ul, ol, h2, h3) { max-width: 68ch; }

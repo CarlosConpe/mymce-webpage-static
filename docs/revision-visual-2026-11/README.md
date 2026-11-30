@@ -29,8 +29,8 @@ Se recorrieron las 133 páginas en computadora (1366 px) y celular (375 px), con
 - `3-ficha-obra-botones.webp`: botones al final de una ficha de obra.
 - `4-portafolio-botones.webp`: botones de cotizar del portafolio.
 - `5-lista-iconos-celular.webp`: lista "para quién" en Cocinas, celular.
+- `6-blog-ancho.webp`: artículo del blog a 1366 px; los párrafos pasaron de unos 170 a unos 73 caracteres por renglón (`max-width: 68ch`, alineado a la izquierda).
 
 ## Pendiente (no se tocó)
 
-- En Carpintería para particulares, la forma de pago aparece dos veces seguidas: un párrafo suelto y luego "¿Cómo se paga?" con casi el mismo texto. Es contenido, no diseño, así que lo decide el dueño.
-- Los textos del blog y de algunas páginas ocupan todo el ancho en computadora y los renglones salen muy largos. Cambiarlo modifica el diseño general.
+- Resuelto después con aprobación del dueño: en Carpintería para particulares se quitó el párrafo de forma de pago repetido (la frase del financiamiento pasó a "¿Cómo se paga?") y el texto del blog, la garantía, la política de privacidad y las guías de servicio con texto largo quedó limitado a unos 73 caracteres por renglón.
